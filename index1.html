@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Didier Gnh — Développeur Web & Designer</title>
+  <meta name="description" content="Didier Gnh — Développeur Web & Designer. Création de sites responsives, e-commerce, UI/UX, et applications web rapides et modernes." />
+  <meta name="author" content="Didier Gnh" />
+  <meta name="keywords" content="Développeur web, Designer, Portfolio, E-commerce, UI UX, React, WordPress" />
+
+  <!-- Open Graph banner (SVG embedded as data URL) -->
+  <!-- Note: certains services n'acceptent pas data: URLs pour og:image, mais la plupart des navigateurs et outils internes les lisent -->
+  <meta property="og:title" content="Didier Gnh — Développeur Web & Designer" />
+  <meta property="og:description" content="Sites rapides, designs premium, e-commerce et solutions mobile-first." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="data:image/svg+xml;utf8,
+  <svg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'>
+    <defs>
+      <linearGradient id='g' x1='0' x2='1'>
+        <stop offset='0' stop-color='%23667eea'/>
+        <stop offset='1' stop-color='%23764ba2'/>
+      </linearGradient>
+    </defs>
+    <rect width='100%' height='100%' fill='url(%23g)' rx='20'/>
+    <g font-family='Segoe UI, Roboto, Arial' fill='%23ffffff' text-anchor='middle'>
+      <text x='50%' y='45%' font-size='48' font-weight='700'>Didier Gnh</text>
+      <text x='50%' y='62%' font-size='26' font-weight='400'>Développeur Web & Designer</text>
+    </g>
+  </svg>" />
+
+  <!-- Favicon minimal (emoji as fallback) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%22.9em%22 font-size=%2296%22>💻</text></svg>">
+
+  <style>
+    /* Reset & base */
+    :root{
+      --bg-1: #081028;   /* deepest */
+      --bg-2: #16213a;   /* mid */
+      --accent-1: #667eea; /* blue */
+      --accent-2: #764ba2; /* purple */
+      --card: rgba(255,255,255,0.04);
+      --muted: rgba(255,255,255,0.75);
+      --glass: rgba(255,255,255,0.04);
+      --glass-strong: rgba(255,255,255,0.06);
+      --radius: 14px;
+      --max-width: 1200px;
+      --safe-pad: 20px;
+      --shadow: 0 8px 24px rgba(0,0,0,0.6);
+      --transition: 240ms cubic-bezier(.2,.9,.3,1);
+    }
+
+    /* Light theme overrides (will be toggled) */
+    :root[data-theme="light"]{
+      --bg-1: #f7f8fb;
+      --bg-2: #ffffff;
+      --card: rgba(10,10,10,0.04);
+      --muted: #2d2d2d;
+      --glass: rgba(0,0,0,0.03);
+      --glass-strong: rgba(0,0,0,0.05);
+      --shadow: 0 10px 30px rgba(16,24,40,0.08);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, 'Helvetica Neue', Arial;
+      background: linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+      color: var(--muted);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      overflow-x:hidden;
+    }
+
+    .container{max-width:var(--max-width);margin:0 auto;padding:0 var(--safe-pad)}
+
+    /* Header */
+    header#header{
+      position:fixed;left:0;right:0;top:0;z-index:1200;
+      padding:14px 0;backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));
+      box-shadow: none;
+    }
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .logo{font-weight:700;font-size:clamp(18px,2.4vw,22px);color:white;letter-spacing:0.2px}
+    .nav-actions{display:flex;align-items:center;gap:12px}
+    .desktop-links{display:flex;gap:18px;list-style:none}
+    .desktop-links a{color:rgba(255,255,255,0.92);text-decoration:none;font-weight:600;font-size:14px;opacity:0.95}
+    .icon-btn{
+      width:44px;height:44px;border-radius:10px;display:inline-grid;place-items:center;
+      background:var(--glass);border:1px solid rgba(255,255,255,0.03);cursor:pointer;backdrop-filter: blur(6px);
+      transition:all var(--transition);
+    }
+    .icon-btn:hover{transform:translateY(-3px)}
+
+    /* Mobile hamburger */
+    .hamburger{display:none}
+    @media (max-width:880px){
+      .desktop-links{display:none}
+      .hamburger{display:inline-grid}
+    }
+
+    /* Sidebar menu (slide-in from right) */
+    .sidebar-backdrop{
+      position:fixed;inset:0;z-index:1300;display:none;
+      background:rgba(0,0,0,0.45);backdrop-filter: blur(4px);
+    }
+    .sidebar{
+      position:fixed;right:-100%;top:0;height:100%;width:min(360px,88vw);z-index:1350;
+      background: linear-gradient(180deg, rgba(20,20,40,0.98), rgba(12,12,28,0.98));
+      box-shadow: -20px 0 50px rgba(2,6,23,0.6);
+      padding:28px;border-left:1px solid rgba(255,255,255,0.03);
+      display:flex;flex-direction:column;gap:18px;transition: transform 360ms cubic-bezier(.2,.9,.3,1);
+      transform: translateX(0);
+    }
+    .sidebar.open{transform: translateX(-100%);right:0}
+    .sidebar .close-btn{justify-self:flex-end;margin-left:auto}
+    .sidebar nav a{display:block;padding:12px 10px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:600}
+    .sidebar nav a:hover{background:rgba(255,255,255,0.02); color:white}
+
+    /* Hero */
+    .hero{
+      padding:120px 0 60px;
+      display:flex;align-items:center;justify-content:center;text-align:center;
+      position:relative;overflow:visible;
+    }
+    .hero .inner{max-width:920px;margin:0 auto;padding:0 12px}
+    .hero .photo{
+      width:clamp(110px,16vw,180px);height:clamp(110px,16vw,180px);
+      border-radius:999px;overflow:hidden;margin:0 auto 18px;box-shadow:0 12px 40px rgba(0,0,0,0.6);
+      border:4px solid rgba(255,255,255,0.06);
+      background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      display:grid;place-items:center;
+    }
+    .hero .photo img{width:100%;height:100%;object-fit:cover;display:block}
+    .hero h1{font-size:clamp(28px,5vw,44px);color:white;margin-bottom:8px;letter-spacing:0.2px}
+    .hero p.lead{font-size:clamp(15px,2.4vw,18px);color:rgba(255,255,255,0.88);margin-bottom:12px}
+    .hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+    .btn{
+      padding:12px 22px;border-radius:999px;border:0;cursor:pointer;font-weight:700;
+      transition:all 260ms cubic-bezier(.2,.9,.3,1);text-decoration:none;
+      display:inline-flex;align-items:center;gap:8px;
+    }
+    .btn-primary{
+      background: linear-gradient(90deg,var(--accent-1),var(--accent-2));
+      color:white;box-shadow: 0 10px 30px rgba(118,75,162,0.18);
+    }
+    .btn-ghost{
+      background:transparent;border:1px solid rgba(255,255,255,0.08);color:var(--muted);
+    }
+    .urgency {
+      margin-top:14px;padding:10px 14px;border-radius:12px;display:inline-block;background:linear-gradient(90deg,#ff6b6b,#ff8e53);
+      color:white;font-weight:700;font-size:13px;
+    }
+
+    /* Sections */
+    section{padding:80px 0}
+    .section-title{font-size:clamp(20px,3.5vw,34px);color:var(--accent-1);margin-bottom:18px;text-align:center}
+    .grid{
+      display:grid;gap:20px;
+    }
+    /* Skills grid */
+    .skills-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));align-items:start}
+    .skill{
+      background:var(--card);padding:18px;border-radius:12px;text-align:center;backdrop-filter: blur(6px);
+      transition:transform var(--transition), box-shadow var(--transition);
+    }
+    .skill:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+
+    /* Projects */
+    .projects-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    .project{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;padding:14px;overflow:hidden;transition:transform var(--transition);
+    }
+    .project:hover{transform:translateY(-8px)}
+    .project .mock{height:160px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:white;font-size:40px}
+
+    /* Services */
+    .services-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+    .service{padding:20px;border-radius:12px;background:var(--glass-strong);}
+
+    /* Process */
+    .process-steps{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+
+    /* Contact */
+    .contact-cards{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+    .contact-item{background:var(--glass);padding:14px 18px;border-radius:12px;display:flex;gap:12px;align-items:center;min-width:200px}
+
+    /* Footer */
+    footer{padding:40px 0;text-align:center;color:rgba(255,255,255,0.65)}
+
+    /* Footer small screens & layout tweaks */
+    @media (max-width:880px){
+      .hero{padding:100px 0 40px}
+      section{padding:56px 0}
+      .sidebar{width:88vw}
+      .container{padding:0 16px}
+    }
+
+    /* small phones */
+    @media (max-width:420px){
+      .hero h1{font-size:24px}
+      .hero .photo{width:110px;height:110px}
+    }
+
+    /* reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      *{transition:none!important;animation:none!important}
+    }
+
+    /* Simple reveal util (JS will toggle .reveal) */
+    .reveal{opacity:0;transform:translateY(12px);transition:opacity 520ms ease, transform 520ms ease}
+    .reveal.visible{opacity:1;transform:none}
+    /* small helper */
+    .muted{color:rgba(255,255,255,0.7);font-size:14px}
+    a.link{color:inherit;text-decoration:underline}
+    /* theme toggle */
+    .theme-toggle{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.03);cursor:pointer}
+  </style>
+</head>
+<body>
+  <header id="header">
+    <div class="container nav-inner">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="logo">Didier Gnh</div>
+        <div class="muted" style="font-size:13px">Développeur Web & Designer</div>
+      </div>
+
+      <div class="nav-actions">
+        <nav class="desktop-links" aria-label="navigation principale">
+          <a href="#portfolio">Portfolio</a>
+          <a href="#services">Services</a>
+          <a href="#process">Process</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <button class="theme-toggle icon-btn" id="themeToggle" title="Mode clair / sombre" aria-label="Changer le thème">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <button class="hamburger icon-btn" id="hamburger" aria-label="Ouvrir le menu" title="Menu">
+          <svg width="18" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="20" height="2" rx="1" fill="white"/><rect y="6" width="20" height="2" rx="1" fill="white"/><rect y="12" width="20" height="2" rx="1" fill="white"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sidebar / Mobile menu -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+  <aside class="sidebar" id="sidebar" aria-hidden="true" role="dialog" aria-label="Menu mobile">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+      <div style="font-weight:700;color:white">Menu</div>
+      <button class="icon-btn close-btn" id="closeSidebar" aria-label="Fermer le menu">
+        ✕
+      </button>
+    </div>
+
+    <nav style="margin-top:18px;display:flex;flex-direction:column;gap:6px">
+      <a href="#portfolio" data-close>Portfolio</a>
+      <a href="#services" data-close>Services</a>
+      <a href="#process" data-close>Process</a>
+      <a href="#contact" data-close>Contact</a>
+    </nav>
+
+    <div style="margin-top:auto">
+      <a class="btn btn-primary" href="#contact" style="width:100%;display:inline-flex;justify-content:center">Démarrer mon projet</a>
+      <p class="muted" style="margin-top:12px;font-size:13px">Ou contacte-moi directement sur WhatsApp</p>
+      <a class="btn btn-ghost" href="https://wa.me/2290145032762?text=Bonjour%20Didier%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20vos%20services" style="width:100%;display:inline-flex;justify-content:center;margin-top:8px">💬 WhatsApp</a>
+    </div>
+  </aside>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="inner container">
+        <div class="photo" aria-hidden="false">
+          <img src="didier.jpg" alt="Photo de Didier Gnh">
+        </div>
+        <div class="reveal" style="transition-delay:120ms">
+          <div style="display:flex;flex-direction:column;gap:6px;align-items:center">
+            <p class="lead">Développeur Web • Designer • Solutions rapides & élégantes</p>
+            <h1>Didier Gnh</h1>
+            <div class="muted">Je transforme vos idées en sites performants et attractifs.</div>
+
+            <div class="cta" style="margin-top:14px">
+              <a class="btn btn-primary" href="#contact">Démarrer mon projet</a>
+              <a class="btn btn-ghost" href="#portfolio">Voir mes réalisations</a>
+            </div>
+
+            <div class="urgency" style="margin-top:14px">⚡ OFFRE SPÉCIALE 7 JOURS — Places limitées</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Skills -->
+    <section class="about container" id="about">
+      <h2 class="section-title">Mes Compétences</h2>
+      <div class="grid skills-grid reveal" style="grid-auto-rows:1fr">
+        <div class="skill">
+          <div style="font-size:28px">💻</div>
+          <h3 style="margin-top:8px">Développement Web</h3>
+          <p class="muted">HTML5 • CSS3 • JavaScript • React • WordPress</p>
+        </div>
+        <div class="skill">
+          <div style="font-size:28px">🎨</div>
+          <h3 style="margin-top:8px">UI / UX</h3>
+          <p class="muted">Figma • Adobe XD • Design responsive</p>
+        </div>
+        <div class="skill">
+          <div style="font-size:28px">🛒</div>
+          <h3 style="margin-top:8px">E-commerce</h3>
+          <p class="muted">Boutiques en ligne • Paiement Mobile Money</p>
+        </div>
+        <div class="skill">
+          <div style="font-size:28px">📱</div>
+          <h3 style="margin-top:8px">Mobile-First</h3>
+          <p class="muted">Performance & UX optimisée sur smartphone</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section class="portfolio container" id="portfolio">
+      <h2 class="section-title">Mes Réalisations</h2>
+      <div class="projects-grid grid reveal">
+        <article class="project">
+          <div class="mock">🛍️</div>
+          <h3 style="margin-top:12px">Afro Style Boutique</h3>
+          <p class="muted">Site e-commerce complet • Paiement Mobile Money • Gestion stock</p>
+          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+            <span class="muted" style="background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:999px">E-commerce</span>
+            <span class="muted" style="background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:999px">Responsive</span>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="mock">🍽️</div>
+          <h3 style="margin-top:12px">Restaurant Le Savoureux</h3>
+          <p class="muted">Landing page • Réservations en ligne • Galerie optimisée</p>
+        </article>
+
+        <article class="project">
+          <div class="mock">📸</div>
+          <h3 style="margin-top:12px">Portfolio Photographe</h3>
+          <p class="muted">Galerie dynamique • Chargement rapide • Animations légères</p>
+        </article>
+
+        <article class="project">
+          <div class="mock">🏢</div>
+          <h3 style="margin-top:12px">Consulting Partners</h3>
+          <p class="muted">Site corporate • Blog • Formulaires professionnels</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+      <div class="container">
+        <h2 class="section-title">Mes Services</h2>
+        <p class="muted" style="text-align:center;margin-bottom:18px">Tarifs personnalisés — Devis gratuit</p>
+
+        <div class="services-grid grid reveal">
+          <div class="service">
+            <h3>Landing Page</h3>
+            <p class="muted">Design moderne • Responsive • Livraison rapide</p>
+          </div>
+          <div class="service">
+            <h3>Site Vitrine</h3>
+            <p class="muted">5-7 pages • SEO de base • Formation incluse</p>
+          </div>
+          <div class="service">
+            <h3>E-commerce</h3>
+            <p class="muted">Catalogue produits • Mobile Money • Gestion stocks</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="process container" id="process">
+      <h2 class="section-title">Comment ça marche ?</h2>
+      <div class="process-steps grid reveal">
+        <div class="skill">
+          <div style="font-weight:700;width:48px;height:48px;border-radius:10px;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));display:grid;place-items:center;color:white">1</div>
+          <h4 style="margin-top:10px">Brief & acompte</h4>
+          <p class="muted">Discussion des besoins • 50% acompte</p>
+        </div>
+        <div class="skill">
+          <div style="font-weight:700;width:48px;height:48px;border-radius:10px;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));display:grid;place-items:center;color:white">2</div>
+          <h4 style="margin-top:10px">Développement</h4>
+          <p class="muted">Livrables & intégration</p>
+        </div>
+        <div class="skill">
+          <div style="font-weight:700;width:48px;height:48px;border-radius:10px;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));display:grid;place-items:center;color:white">3</div>
+          <h4 style="margin-top:10px">Révisions</h4>
+          <p class="muted">Ajustements selon tes retours</p>
+        </div>
+        <div class="skill">
+          <div style="font-weight:700;width:48px;height:48px;border-radius:10px;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));display:grid;place-items:center;color:white">4</div>
+          <h4 style="margin-top:10px">Livraison</h4>
+          <p class="muted">Mise en ligne • Formation • Solde final</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact container" id="contact">
+      <h2 class="section-title" style="color:var(--accent-1)">Démarrons votre projet !</h2>
+      <p class="muted" style="text-align:center;margin-bottom:18px">Places limitées — Réserve ta date</p>
+
+      <div class="contact-cards reveal">
+        <div class="contact-item">
+          <div style="font-size:22px">📱</div>
+          <div>
+            <strong>WhatsApp</strong><br>
+            <a class="link" href="https://wa.me/2290145032762" target="_blank" rel="noopener">+229 01 45 03 27 62</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div style="font-size:22px">✉️</div>
+          <div>
+            <strong>Email</strong><br>
+            <a class="link" href="mailto:didiergnh@gmail.com">didiergnh@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div style="font-size:22px">📍</div>
+          <div>
+            <strong>Localisation</strong><br>
+            Bénin
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:18px;text-align:center">
+        <a class="btn btn-primary" href="https://wa.me/2290145032762?text=Bonjour%20Didier%2C%20je%20souhaite%20un%20devis" target="_blank" rel="noopener">💬 Contactez-moi sur WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> Didier Gnh — Développeur Web & Designer</p>
+      <p style="margin-top:8px;font-size:13px;color:rgba(255,255,255,0.5)">Transformons vos idées en réalité digitale 🚀</p>
+    </div>
+  </footer>
+
+  <script>
+    /* Utility: simple DOM helpers */
+    const $ = (s, ctx=document) => ctx.querySelector(s);
+    const $$ = (s, ctx=document) => Array.from(ctx.querySelectorAll(s));
+
+    // theme toggle (dark/light)
+    const themeToggle = $('#themeToggle');
+    const root = document.documentElement;
+    const saved = localStorage.getItem('dg_theme');
+    function applyTheme(t){
+      if(t === 'light'){ root.setAttribute('data-theme','light'); }
+      else { root.removeAttribute('data-theme'); }
+      localStorage.setItem('dg_theme', t);
+      // toggle icon (simple)
+      $('#themeIcon').innerHTML = t === 'light' ?
+        `<path d="M6.76 4.84l-1.8-1.79L3.4 5.6l1.79 1.79 1.57-2.55zM1 13h2v-2H1v2zm11 8h2v-2h-2v2zM20.6 5.6l-1.56-1.56-1.8 1.79 1.56 1.56 1.8-1.79z" fill="white"/>` :
+        `<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" fill="white"/>`;
+    }
+    applyTheme(saved === 'light' ? 'light' : 'dark');
+    themeToggle.addEventListener('click', () => {
+      const current = localStorage.getItem('dg_theme') === 'light' ? 'light' : 'dark';
+      applyTheme(current === 'light' ? 'dark' : 'light');
+    });
+
+    // Sidebar logic
+    const sidebar = $('#sidebar');
+    const backdrop = $('#sidebarBackdrop');
+    const openBtn = $('#hamburger');
+    const closeBtn = $('#closeSidebar');
+
+    function openSidebar(){
+      backdrop.style.display = 'block';
+      setTimeout(()=> backdrop.style.opacity = '1', 10);
+      sidebar.classList.add('open');
+      sidebar.setAttribute('aria-hidden','false');
+      backdrop.setAttribute('aria-hidden','false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeSidebar(){
+      backdrop.style.opacity = '0';
+      sidebar.classList.remove('open');
+      sidebar.setAttribute('aria-hidden','true');
+      backdrop.setAttribute('aria-hidden','true');
+      document.body.style.overflow = '';
+      setTimeout(()=> backdrop.style.display = 'none', 320);
+    }
+    openBtn.addEventListener('click', openSidebar);
+    closeBtn.addEventListener('click', closeSidebar);
+    backdrop.addEventListener('click', closeSidebar);
+    // close when clicking links
+    $$('[data-close]').forEach(a=>a.addEventListener('click', closeSidebar));
+
+    // Smooth scroll for internal links
+    $$('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const href = a.getAttribute('href');
+        if(!href || href === '#') return;
+        const t = document.querySelector(href);
+        if(t){
+          e.preventDefault();
+          t.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+
+    // Scroll reveal (light & performant)
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, {threshold: 0.12});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // small header shrink effect (visual)
+    const header = $('#header');
+    let lastScroll = 0;
+    window.addEventListener('scroll', ()=>{
+      const y = window.scrollY;
+      if(y > 80) header.style.backdropFilter = 'blur(8px)';
+      else header.style.backdropFilter = 'blur(0px)';
+      lastScroll = y;
+    }, {passive:true});
+
+    // Set copyright year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Performance note: no intervals, minimal observers, lightweight js only
+  </script>
+</body>
+</html>
